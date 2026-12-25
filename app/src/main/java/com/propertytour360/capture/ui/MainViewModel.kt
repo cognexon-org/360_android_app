@@ -455,7 +455,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     "notes" to it.notes, "capturedAtEpochMs" to it.capturedAtEpochMs
                 ) },
                 "openings" to openings.map { opening -> mapOf(
-                    "id" to opening.id, "type" to opening.type.name, "wallIndex" to opening.wallIndex,
+                    "id" to opening.id, "type" to opening.type.apiValue, "wallIndex" to opening.wallIndex,
                     "offsetM" to opening.offsetM, "widthM" to opening.widthM, "heightM" to opening.heightM,
                     "sillM" to opening.sillM, "swing" to opening.swing, "confidence" to opening.confidence,
                     "source" to opening.source

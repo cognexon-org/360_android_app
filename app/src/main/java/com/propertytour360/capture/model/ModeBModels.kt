@@ -4,7 +4,8 @@ import java.util.UUID
 
 data class PlanPoint(val xM: Double, val zM: Double)
 
-enum class OpeningType { DOOR, WINDOW, OPEN_PASSAGE }
+/** [apiValue] is the name the server and the Designer Studio use. They refuse any other. */
+enum class OpeningType(val apiValue: String) { DOOR("DOOR"), WINDOW("WINDOW"), OPEN_PASSAGE("OPENING") }
 
 data class OpeningDraft(
     val id: String = UUID.randomUUID().toString(),

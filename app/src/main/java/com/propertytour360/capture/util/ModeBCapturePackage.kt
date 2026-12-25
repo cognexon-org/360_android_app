@@ -60,7 +60,7 @@ object ModeBCapturePackage {
             "openings" to room.openings.map { opening ->
                 mapOf(
                     "id" to opening.id,
-                    "type" to opening.type.name,
+                    "type" to opening.type.apiValue,
                     "wallIndex" to opening.wallIndex,
                     "offsetM" to opening.offsetM,
                     "widthM" to opening.widthM,

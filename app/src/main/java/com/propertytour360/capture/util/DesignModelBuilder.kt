@@ -47,7 +47,7 @@ object DesignModelBuilder {
         )
     }
 
-    fun buildRoomModel(room: RoomDraft): Map<String, Any> {
+    fun buildRoomModel(room: RoomDraft): Map<String, Any?> {
         val local = when {
             room.floorPolygon.size >= 3 -> room.floorPolygon
             room.lengthM != null && room.widthM != null -> rectangle(room.lengthM, room.widthM)
@@ -104,7 +104,7 @@ object DesignModelBuilder {
 
     private fun openingMap(opening: OpeningDraft): Map<String, Any?> = mapOf(
         "id" to opening.id,
-        "type" to opening.type.name,
+        "type" to opening.type.apiValue,
         "offsetM" to opening.offsetM,
         "widthM" to opening.widthM,
         "heightM" to opening.heightM,

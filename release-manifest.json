@@ -1,6 +1,6 @@
 {
   "product": "PropertyTour360 Android Capture",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "releaseType": "Mode B complete Android implementation rebased on latest working Mode A",
   "modeABaseline": "360_android_app-main (1).zip",
   "modeAPreserved": true,

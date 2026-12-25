@@ -12,8 +12,8 @@ android {
         applicationId = "com.propertytour360.capture"
         minSdk = 24
         targetSdk = 36
-        versionCode = 9
-        versionName = "3.4.0"
+        versionCode = 10
+        versionName = "3.4.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
