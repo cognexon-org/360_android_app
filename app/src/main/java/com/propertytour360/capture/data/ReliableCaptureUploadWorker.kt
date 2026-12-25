@@ -7,6 +7,7 @@ import com.propertytour360.capture.PropertyTourApplication
 import com.propertytour360.capture.model.PanoramaCapturePattern
 import com.propertytour360.capture.model.RoomDraft
 import kotlinx.coroutines.flow.first
+import retrofit2.HttpException
 import java.io.File
 import java.io.IOException
 
@@ -61,6 +62,11 @@ class ReliableCaptureUploadWorker(appContext: Context, params: WorkerParameters)
             Result.success()
         } catch (error: IOException) {
             if (runAttemptCount >= 5) Result.failure() else Result.retry()
+        } catch (error: HttpException) {
+            // A busy or restarting server is temporary. Giving up here lost captures that cannot be repeated
+            // without another site visit. Real rejections (bad data, signed out) still stop at once.
+            val temporary = error.code() == 408 || error.code() == 429 || error.code() >= 500
+            if (temporary && runAttemptCount < 8) Result.retry() else Result.failure()
         } catch (_: Throwable) {
             Result.failure()
         }

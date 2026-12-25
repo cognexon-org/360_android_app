@@ -1,4 +1,18 @@
-# PropertyTour360 Android Capture v3.1.0
+# PropertyTour360 Android Capture v3.4.0
+
+## Get the app on your phone, free
+
+GitHub can build it for you, so nothing has to be installed on your computer.
+
+1. Put this folder in a GitHub repository, including the hidden `.github` folder.
+2. Open **Actions**, choose **Build the Android app**, and press **Run workflow**. You can type your server address there.
+3. When it is done, open the run and download **PropertyTour360-apk** at the bottom.
+4. Unzip it, send `PropertyTour360.apk` to the phone and open it. Android asks once to allow installing from that app.
+
+With Android Studio instead: open the folder, then **Build**, **Build APK(s)**.
+
+In the app, type the server address that the backend's start file shows, for example `192.168.1.5:8088`. The
+AR scan needs a phone that supports ARCore. This test build may use plain `http`; a release build needs `https`.
 
 Native Kotlin Android application containing both capture modes.
 

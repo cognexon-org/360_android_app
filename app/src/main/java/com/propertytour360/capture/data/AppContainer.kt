@@ -2,6 +2,7 @@ package com.propertytour360.capture.data
 
 import android.content.Context
 import com.google.gson.Gson
+import com.propertytour360.capture.BuildConfig
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -17,7 +18,8 @@ class AppContainer(context: Context) {
         .connectTimeout(30, TimeUnit.SECONDS)
         .readTimeout(90, TimeUnit.SECONDS)
         .writeTimeout(10, TimeUnit.MINUTES)
-        .addInterceptor(HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BASIC })
+        .addInterceptor(HttpLoggingInterceptor().apply { // Upload links carry their own access signature, so they must not reach the log of a release build.
+            level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BASIC else HttpLoggingInterceptor.Level.NONE })
         .build()
 
     private val services = ConcurrentHashMap<String, ApiService>()

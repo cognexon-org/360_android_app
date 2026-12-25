@@ -12,12 +12,25 @@ android {
         applicationId = "com.propertytour360.capture"
         minSdk = 24
         targetSdk = 36
-        versionCode = 8
-        versionName = "3.3.0"
+        versionCode = 9
+        versionName = "3.4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
-        buildConfigField("String", "DEFAULT_BACKEND_URL", "\"http://10.0.2.2:3000/\"")
+        // Your own server: ./gradlew assembleRelease -PbackendUrl=https://api.example.com/  (release builds need https)
+        val backendUrl = (project.findProperty("backendUrl") as String?) ?: "http://10.0.2.2:3000/"
+        buildConfigField("String", "DEFAULT_BACKEND_URL", "\"$backendUrl\"")
+    }
+
+    signingConfigs {
+        // A shared test key, so a newer test build installs over the older one whoever built it.
+        // It protects nothing: sign the build you publish with your own private key.
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {

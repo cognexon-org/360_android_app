@@ -175,23 +175,25 @@ private fun PlanCanvas(points: List<PlanPoint>, onPointsChanged: (List<PlanPoint
                 change.consume()
                 val scale = minOf(size.width, size.height).toFloat() / 8f
                 val nearest = points.indices.minByOrNull { i ->
-                    val p = points[i]; val sx = size.width/2f + p.xM.toFloat()*scale; val sy = size.height/2f - p.zM.toFloat()*scale
+                    val p = points[i]; val sx = size.width/2f + p.xM.toFloat()*scale; val sy = size.height/2f + p.zM.toFloat()*scale
                     hypot((change.position.x-sx).toDouble(), (change.position.y-sy).toDouble())
                 } ?: return@detectDragGestures
                 val updated = points.toMutableList(); val p = updated[nearest]
-                updated[nearest] = PlanPoint((p.xM + drag.x/scale).coerceIn(-20.0,20.0), (p.zM - drag.y/scale).coerceIn(-20.0,20.0)); onPointsChanged(updated)
+                updated[nearest] = PlanPoint((p.xM + drag.x/scale).coerceIn(-20.0,20.0), (p.zM + drag.y/scale).coerceIn(-20.0,20.0)); onPointsChanged(updated)
             }
         }
     ) {
         val scale = size.minDimension / 8f
+        // Seen from above in ARCore's frame (right-handed, Y up), X runs right and Z runs DOWN the screen.
+        // Drawing Z upwards mirrored the room: a door sketched on the left was built on the right.
         for (i in -20..20) {
             drawLine(Color(0x2238BDF8), Offset(0f,size.height/2f+i*scale/2), Offset(size.width,size.height/2f+i*scale/2))
             drawLine(Color(0x2238BDF8), Offset(size.width/2f+i*scale/2,0f), Offset(size.width/2f+i*scale/2,size.height))
         }
         if (points.size >= 3) {
-            val path = Path(); points.forEachIndexed { i,p -> val x=size.width/2f+p.xM.toFloat()*scale; val y=size.height/2f-p.zM.toFloat()*scale; if(i==0) path.moveTo(x,y) else path.lineTo(x,y) }; path.close()
+            val path = Path(); points.forEachIndexed { i,p -> val x=size.width/2f+p.xM.toFloat()*scale; val y=size.height/2f+p.zM.toFloat()*scale; if(i==0) path.moveTo(x,y) else path.lineTo(x,y) }; path.close()
             drawPath(path, Color(0x5544C2FF)); drawPath(path, Color(0xFF66D9FF), style = androidx.compose.ui.graphics.drawscope.Stroke(4f))
-            points.forEach { p -> drawCircle(Color.White, 10f, Offset(size.width/2f+p.xM.toFloat()*scale,size.height/2f-p.zM.toFloat()*scale)) }
+            points.forEach { p -> drawCircle(Color.White, 10f, Offset(size.width/2f+p.xM.toFloat()*scale,size.height/2f+p.zM.toFloat()*scale)) }
         }
     }
 }

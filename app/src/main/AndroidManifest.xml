@@ -13,13 +13,12 @@
 
     <application
         android:name=".PropertyTourApplication"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@drawable/ic_launcher"
         android:label="PropertyTour360 Capture"
         android:networkSecurityConfig="@xml/network_security_config"
         android:supportsRtl="true"
-        android:theme="@style/Theme.PropertyTour360"
-        android:usesCleartextTraffic="true">
+        android:theme="@style/Theme.PropertyTour360">
 
         <meta-data
             android:name="com.google.ar.core"

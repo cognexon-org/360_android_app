@@ -31,10 +31,13 @@ class AppPreferences(private val context: Context) {
     }
 
     companion object {
+        /** Office and emulator addresses, which have no certificate. Everything else defaults to https. */
+        private val LOCAL_HOST = Regex("^(localhost|127\\.|10\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.)")
+
         fun normalizeBaseUrl(value: String): String {
             val trimmed = value.trim()
             if (trimmed.isBlank()) return BuildConfig.DEFAULT_BACKEND_URL
-            val withScheme = if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) trimmed else "http://$trimmed"
+            val withScheme = if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) trimmed else if (LOCAL_HOST.containsMatchIn(trimmed)) "http://$trimmed" else "https://$trimmed"
             return if (withScheme.endsWith('/')) withScheme else "$withScheme/"
         }
     }
